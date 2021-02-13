@@ -1,0 +1,58 @@
+## redscript in 2 minutes
+I highly recommend to use the [VS Code extension for redscript](https://github.com/jac3km4/redscript-vscode)
+
+```swift
+// redscript allows line comments
+/* as well as block comments */
+
+// it supports global functions
+func add2(x: Int32, y: Int32) -> Int32 {
+  return x + y;
+}
+
+// functions without a type annotation default to Void return type
+func tutorial() {
+  let x: Int32 = 10;
+  // compiler can infer types for local variables, y will be Int32
+  let y = 20;
+  // it supports arithmetic
+  let sum = x + y + 13;
+  // as well as mutation
+  let mutable = 0;
+  mutable += 10;
+  // numbers with decimal points default to type Float
+  let num = 10.0;
+  // you may need use casts in order to perform operations on different types of numbers (Int32, Int64, Float etc)
+  // the type of mult here will be Float, since we cast the integer literal 10 to Float
+  let mult = 10.0 * Cast(10);
+  // logging and string operations
+  Log("Hello" + " " + "World");
+}
+
+// you can replace existing methods by specifying the class they belong to
+@replaceMethod(CraftingSystem)
+private final func ProcessCraftSkill(xpAmount: Int32, craftedItem: StatsObjectID) {
+  // instantiate a class using the new operator
+  let xpEvent = new ExperiencePointsEvent();
+  // set values of public fields
+  xpEvent.amount = xpAmount * 100;
+  xpEvent.type = gamedataProficiencyType.Crafting;
+  // invoke global functions and methods
+  GetPlayer(this.GetGameInstance()).QueueEvent(xpEvent);
+}
+
+// you can add new methods to classes as well
+@addMethod(BackpackMainGameController)
+private final func DisassembleAllJunkItems() -> Void {
+  let items = this.m_InventoryManager.GetPlayerItemsByType(gamedataItemType.Gen_Junk);
+  let i = 0;
+  // you can use while loops to iterate over arrays
+  while i < ArraySize(items) {
+    let itemData = items[i];
+    ItemActionsHelper.DisassembleItem(this.m_player, InventoryItemData.GetID(itemData));
+    i += 1;
+  };
+  // some methods require CName literals, they need to be prefixed with the n letter
+  this.PlaySound(n"Item", n"OnBuy");
+  // some other methods require resource names (prefixed with r) and tweak DB names (prefixed with t)
+}
