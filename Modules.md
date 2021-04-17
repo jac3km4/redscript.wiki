@@ -6,6 +6,8 @@ module MyMod.Utils
 The module name can be any chain of identifiers separated by dots.
 All the definitions in the module will be placed in it's own namespace and they won't be visible from other modules unless they're both public and explicitly imported. They also won't conflict with other names in the game, so you can even re-use the same names.
 
+If you do not include a module header all your definitions will be placed in the global scope and made visible everywhere.
+
 Here's an example module:
 ```swift
 module Math.Constants
