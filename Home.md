@@ -1,3 +1,4 @@
 Welcome to the redscript wiki!
 
-[Tutorial](redscript-tutorial)
+[Quickstart](Quickstart)
+[Annotations](Annotations)
