@@ -46,13 +46,23 @@ private final func ProcessCraftSkill(xpAmount: Int32, craftedItem: StatsObjectID
 private final func DisassembleAllJunkItems() -> Void {
   let items = this.m_InventoryManager.GetPlayerItemsByType(gamedataItemType.Gen_Junk);
   let i = 0;
-  // you can use while loops to iterate over arrays
-  while i < ArraySize(items) {
-    let itemData = items[i];
-    ItemActionsHelper.DisassembleItem(this.m_player, InventoryItemData.GetID(itemData));
-    i += 1;
+  // you can use for loops to iterate over arrays
+  for item in items {
+    ItemActionsHelper.DisassembleItem(this.m_player, InventoryItemData.GetID(item));
   };
   // some methods require CName literals, they need to be prefixed with the n letter
   this.PlaySound(n"Item", n"OnBuy");
   // some other methods require resource names (prefixed with r) and tweak DB names (prefixed with t)
+}
+
+// you can also define your own classes
+public class IntTuple {
+  let fst: Int32;
+  let snd: Int32;
+
+  public func Swap() {
+    let tmp = this.fst;
+    this.fst = this.snd;
+    this.snd = tmp;
+  }
 }
