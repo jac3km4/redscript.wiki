@@ -5,4 +5,4 @@ Here are some useful links:
 - [Available annotations](Annotations)
 - [Constant literals](Literals)
 - [Intro to modules](Modules)
-- [API documentation of the game](https://redscript.redmodding.org/)
+- [API documentation of the game](https://redscript.redmodding.org/#17623)
