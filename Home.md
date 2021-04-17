@@ -1,4 +1,5 @@
 Welcome to the redscript wiki!
+Here are some useful links:
 
-[Quickstart](Quickstart)
-[Annotations](Annotations)
+- [Quick language tutorial](Quickstart)
+- [Available annotations](Annotations)
