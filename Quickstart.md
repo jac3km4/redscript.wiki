@@ -29,19 +29,37 @@ func tutorial() {
   Log("Hello" + " " + "World");
 }
 
-// you can replace existing methods by specifying the class they belong to
+// you can define your own classes
+public class IntTuple {
+  let fst: Int32;
+  let snd: Int32;
+
+  public static func Create(fst: Int32, snd: Int32) -> ref<IntTuple> {
+    let tuple = new IntTuple();
+    tuple.fst = fst;
+    tuple.snd = snd;
+    return tuple;
+  }
+ 
+  public func Swap() {
+    let tmp = this.fst;
+    this.fst = this.snd;
+    this.snd = tmp;
+  }
+}
+
+// you can replace existing in-game methods by specifying the class they belong to
 @replaceMethod(CraftingSystem)
 private final func ProcessCraftSkill(xpAmount: Int32, craftedItem: StatsObjectID) {
   // instantiate a class using the new operator
   let xpEvent = new ExperiencePointsEvent();
-  // set values of public fields
   xpEvent.amount = xpAmount * 100;
   xpEvent.type = gamedataProficiencyType.Crafting;
-  // invoke global functions and methods
   GetPlayer(this.GetGameInstance()).QueueEvent(xpEvent);
 }
 
-// you can add new methods to classes as well
+// you can add new methods to existing classes as well
+// they are visible to other code using the class
 @addMethod(BackpackMainGameController)
 private final func DisassembleAllJunkItems() -> Void {
   let items = this.m_InventoryManager.GetPlayerItemsByType(gamedataItemType.Gen_Junk);
@@ -52,17 +70,4 @@ private final func DisassembleAllJunkItems() -> Void {
   };
   // some methods require CName literals, they need to be prefixed with the n letter
   this.PlaySound(n"Item", n"OnBuy");
-  // some other methods require resource names (prefixed with r) and tweak DB names (prefixed with t)
-}
-
-// you can also define your own classes
-public class IntTuple {
-  let fst: Int32;
-  let snd: Int32;
-
-  public func Swap() {
-    let tmp = this.fst;
-    this.fst = this.snd;
-    this.snd = tmp;
-  }
 }
