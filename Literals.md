@@ -34,12 +34,12 @@ The compiler supports a number of different literals for constants of different 
   </tr>
   <tr>
     <td>64-bit Integer</td>
-    <td>1, 2, 12147483647</td>
+    <td>1, 2l, 12147483647l</td>
     <td>Int64</td>
   </tr>
   <tr>
     <td>32-bit Unsigned Integer</td>
-    <td>1, 2, 2147483648</td>
+    <td>1, 2u, 2147483648u</td>
     <td>Uint32</td>
   </tr>
   <tr>
