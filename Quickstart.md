@@ -4,12 +4,12 @@ I highly recommend to use the [VS Code extension for redscript](https://github.c
 ```swift
 // redscript allows line comments
 /* as well as block comments */
-
+​
 // it supports global functions
 func add2(x: Int32, y: Int32) -> Int32 {
   return x + y;
 }
-
+​
 // functions without a type annotation default to Void return type
 func tutorial() {
   let x: Int32 = 10;
@@ -25,15 +25,21 @@ func tutorial() {
   // you may need use casts in order to perform operations on different types of numbers (Int32, Int64, Float etc)
   // the type of mult here will be Float, since we cast the integer literal 10 to Float
   let mult = 10.0 * Cast(10);
-  // logging and string operations
-  Log("Hello" + " " + "World");
+  // array literals
+  let arr = [1, 2, 3];
+  // array iteration
+  for item in arr {
+    // logging and string operations
+    Log("at " + ToString(item));
+  }
 }
-
+​
 // you can define your own classes
 public class IntTuple {
   let fst: Int32;
   let snd: Int32;
-
+​
+  // you can define static member functions
   public static func Create(fst: Int32, snd: Int32) -> ref<IntTuple> {
     let tuple = new IntTuple();
     tuple.fst = fst;
@@ -47,7 +53,7 @@ public class IntTuple {
     this.snd = tmp;
   }
 }
-
+​
 // you can replace existing in-game methods by specifying the class they belong to
 @replaceMethod(CraftingSystem)
 private final func ProcessCraftSkill(xpAmount: Int32, craftedItem: StatsObjectID) {
@@ -57,17 +63,17 @@ private final func ProcessCraftSkill(xpAmount: Int32, craftedItem: StatsObjectID
   xpEvent.type = gamedataProficiencyType.Crafting;
   GetPlayer(this.GetGameInstance()).QueueEvent(xpEvent);
 }
-
+​
 // you can add new methods to existing classes as well
 // they are visible to other code using the class
 @addMethod(BackpackMainGameController)
 private final func DisassembleAllJunkItems() -> Void {
   let items = this.m_InventoryManager.GetPlayerItemsByType(gamedataItemType.Gen_Junk);
   let i = 0;
-  // you can use for loops to iterate over arrays
   for item in items {
     ItemActionsHelper.DisassembleItem(this.m_player, InventoryItemData.GetID(item));
   };
   // some methods require CName literals, they need to be prefixed with the n letter
   this.PlaySound(n"Item", n"OnBuy");
 }
+```
