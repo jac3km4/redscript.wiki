@@ -1,5 +1,4 @@
 ## redscript in 2 minutes
-I highly recommend to use the [VS Code extension for redscript](https://github.com/jac3km4/redscript-vscode)
 
 ```swift
 // redscript allows line comments
