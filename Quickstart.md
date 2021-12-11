@@ -21,9 +21,8 @@ func tutorial() {
   mutable += 10;
   // numbers with decimal points default to type Float
   let num = 10.0;
-  // you may need use casts in order to perform operations on different types of numbers (Int32, Int64, Float etc)
-  // the type of mult here will be Float, since we cast the integer literal 10 to Float
-  let mult = 10.0 * Cast(10);
+  // you can cast between some types
+  let uint: Uint8 = Cast(10);
   // array literals
   let arr = [1, 2, 3];
   // array iteration
